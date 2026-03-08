@@ -1,3 +1,7 @@
 node_modules/
-logs/
+logs/*
+docs/*
+tests/*
+package-lock.json
+ecosystem.config.cjs
 .env

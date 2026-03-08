@@ -5,3 +5,6 @@ tests/*
 package-lock.json
 ecosystem.config.cjs
 .env
+apikeys.json
+.cursorrules
+.cursor/*

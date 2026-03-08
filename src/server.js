@@ -24,6 +24,7 @@ import { resolveProvider, getQueueStatus, getModelRoutes, getAutoChain } from '.
 import { safeStringify } from './logger.js';
 import { compressContext, saveToStore, removeFromStore, injectToolDefinition, buildExpandedMessages } from './context-compressor.js';
 import { captureTools, captureToolUsage, applyToolFixes, injectToolInstructions } from './tool-mapper.js'; // NOVO: Captura e Correção de tools
+import { validateApiKey } from './auth.js'; // NOVO: Autenticação via API key
 
 // Array com os feedbacks visuais que mandamos para a IDE via stream mockado
 const MOCK_MESSAGES_TO_REMOVE = [
@@ -74,6 +75,9 @@ app.use((req, res, next) => {
     req._requestId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     next();
 });
+
+// Authentication: valida API key no padrão OpenAI para todos os endpoints /v1/*
+app.use('/v1', validateApiKey);
 
 // ─── Helpers ─────────────────────────────────────────────────
 

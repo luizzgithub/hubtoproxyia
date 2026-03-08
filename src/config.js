@@ -34,6 +34,13 @@ export const CONFIG = {
         host: process.env.PROXYHUB_HOST || '0.0.0.0',
     },
 
+    auth: {
+        enabled: process.env.PROXYHUB_AUTH_ENABLED === 'true',
+        masterKey: process.env.PROXYHUB_MASTER_KEY || '',
+        apiKeysFile: process.env.PROXYHUB_APIKEYS_FILE || './apikeys.json',
+        reloadInterval: parseInt(process.env.PROXYHUB_APIKEYS_RELOAD_INTERVAL || '30000', 10),
+    },
+
     logging: {
         level: process.env.PROXYHUB_LOG_LEVEL || 'info',
         dir: path.resolve(PACKAGE_ROOT, process.env.PROXYHUB_LOG_DIR || './logs'),
